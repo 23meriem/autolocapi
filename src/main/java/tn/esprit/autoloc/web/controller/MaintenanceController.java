@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.dto.MaintenanceRequestDTO;
+import tn.esprit.autoloc.dto.MaintenanceResponseDTO;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
 import java.util.List;
@@ -17,23 +19,24 @@ public class MaintenanceController {
     }
 
     @PostMapping
-    public Maintenance addMaintenance(@RequestBody Maintenance maintenance) {
-        return maintenanceService.addMaintenance(maintenance);
+    public MaintenanceResponseDTO addMaintenance(@Valid @RequestBody MaintenanceRequestDTO dto) {
+        return maintenanceService.addMaintenance(dto);
     }
 
     @GetMapping
-    public List<Maintenance> getAllMaintenances() {
+    public List<MaintenanceResponseDTO> getAllMaintenances() {
         return maintenanceService.getAllMaintenances();
     }
 
     @GetMapping("/{id}")
-    public Maintenance getMaintenanceById(@PathVariable("id") Long id) {
+    public MaintenanceResponseDTO getMaintenanceById(@PathVariable("id") Long id) {
         return maintenanceService.getMaintenanceById(id);
     }
 
-    @PutMapping
-    public Maintenance updateMaintenance(@RequestBody Maintenance maintenance) {
-        return maintenanceService.updateMaintenance(maintenance);
+    @PutMapping("/{id}")
+    public MaintenanceResponseDTO updateMaintenance(@PathVariable("id") Long id,
+                                                    @Valid @RequestBody MaintenanceRequestDTO dto) {
+        return maintenanceService.updateMaintenance(id, dto);
     }
 
     @DeleteMapping("/{id}")

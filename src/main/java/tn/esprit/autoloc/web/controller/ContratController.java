@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.dto.ContratRequestDTO;
+import tn.esprit.autoloc.dto.ContratResponseDTO;
 import tn.esprit.autoloc.service.IContratService;
 
 import java.util.List;
@@ -17,27 +19,40 @@ public class ContratController {
     }
 
     @PostMapping
-    public Contrat addContrat(@RequestBody Contrat contrat) {
-        return contratService.addContrat(contrat);
+    public ContratResponseDTO addContrat(@Valid @RequestBody ContratRequestDTO dto) {
+        return contratService.addContrat(dto);
     }
 
     @GetMapping
-    public List<Contrat> getAllContrats() {
+    public List<ContratResponseDTO> getAllContrats() {
         return contratService.getAllContrats();
     }
 
     @GetMapping("/{id}")
-    public Contrat getContratById(@PathVariable("id") Long id) {
+    public ContratResponseDTO getContratById(@PathVariable("id") Long id) {
         return contratService.getContratById(id);
     }
 
-    @PutMapping
-    public Contrat updateContrat(@RequestBody Contrat contrat) {
-        return contratService.updateContrat(contrat);
+    @PutMapping("/{id}")
+    public ContratResponseDTO updateContrat(@PathVariable("id") Long id,
+                                            @Valid @RequestBody ContratRequestDTO dto) {
+        return contratService.updateContrat(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public void deleteContrat(@PathVariable("id") Long id) {
         contratService.deleteContrat(id);
+    }
+
+    // Affectation / Désaffectation OneToOne : Contrat <-> Reservation
+    @PutMapping("/affecterContratAReservation/{idContrat}/{idReservation}")
+    public ContratResponseDTO affecterContratAReservation(@PathVariable("idContrat") Long idContrat,
+                                                          @PathVariable("idReservation") Long idReservation) {
+        return contratService.affecterContratAReservation(idContrat, idReservation);
+    }
+
+    @PutMapping("/desaffecterContratDeReservation/{idContrat}")
+    public void desaffecterContratDeReservation(@PathVariable("idContrat") Long idContrat) {
+        contratService.desaffecterContratDeReservation(idContrat);
     }
 }

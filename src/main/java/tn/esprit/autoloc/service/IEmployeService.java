@@ -1,13 +1,14 @@
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.dto.EmployeRequestDTO;
+import tn.esprit.autoloc.dto.EmployeResponseDTO;
 
 import java.util.List;
 
 public interface IEmployeService {
-    Employe addEmploye(Employe employe);
-    List<Employe> getAllEmployes();
-    Employe getEmployeById(Long id);
-    Employe updateEmploye(Employe employe);
+    EmployeResponseDTO addEmploye(EmployeRequestDTO dto);
+    List<EmployeResponseDTO> getAllEmployes();
+    EmployeResponseDTO getEmployeById(Long id);
+    EmployeResponseDTO updateEmploye(Long id, EmployeRequestDTO dto);
     void deleteEmploye(Long id);
 }

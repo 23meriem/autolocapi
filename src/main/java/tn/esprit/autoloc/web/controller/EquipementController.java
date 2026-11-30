@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.dto.EquipementRequestDTO;
+import tn.esprit.autoloc.dto.EquipementResponseDTO;
 import tn.esprit.autoloc.service.IEquipementService;
 
 import java.util.List;
@@ -16,24 +18,25 @@ public class EquipementController {
         this.equipementService = equipementService;
     }
 
-    @PostMapping
-    public Equipement addEquipement(@RequestBody Equipement equipement) {
-        return equipementService.addEquipement(equipement);
+    @PostMapping("/post")
+    public EquipementResponseDTO addEquipement(@Valid @RequestBody EquipementRequestDTO dto) {
+        return equipementService.addEquipement(dto);
     }
 
-    @GetMapping
-    public List<Equipement> getAllEquipements() {
+    @GetMapping("/getall")
+    public List<EquipementResponseDTO> getAllEquipements() {
         return equipementService.getAllEquipements();
     }
 
-    @GetMapping("/{id}")
-    public Equipement getEquipementById(@PathVariable("id") Long id) {
+    @GetMapping("/getbyid/{id}")
+    public EquipementResponseDTO getEquipementById(@PathVariable("id") Long id) {
         return equipementService.getEquipementById(id);
     }
 
-    @PutMapping
-    public Equipement updateEquipement(@RequestBody Equipement equipement) {
-        return equipementService.updateEquipement(equipement);
+    @PutMapping("/modify/{id}")
+    public EquipementResponseDTO updateEquipement(@PathVariable("id") Long id,
+                                                  @Valid @RequestBody EquipementRequestDTO dto) {
+        return equipementService.updateEquipement(id, dto);
     }
 
     @DeleteMapping("/{id}")

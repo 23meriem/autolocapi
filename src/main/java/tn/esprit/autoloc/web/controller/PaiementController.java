@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Paiement;
+import tn.esprit.autoloc.dto.PaiementRequestDTO;
+import tn.esprit.autoloc.dto.PaiementResponseDTO;
 import tn.esprit.autoloc.service.IPaiementService;
 
 import java.util.List;
@@ -17,23 +19,24 @@ public class PaiementController {
     }
 
     @PostMapping
-    public Paiement addPaiement(@RequestBody Paiement paiement) {
-        return paiementService.addPaiement(paiement);
+    public PaiementResponseDTO addPaiement(@Valid @RequestBody PaiementRequestDTO dto) {
+        return paiementService.addPaiement(dto);
     }
 
     @GetMapping
-    public List<Paiement> getAllPaiements() {
+    public List<PaiementResponseDTO> getAllPaiements() {
         return paiementService.getAllPaiements();
     }
 
     @GetMapping("/{id}")
-    public Paiement getPaiementById(@PathVariable("id") Long id) {
+    public PaiementResponseDTO getPaiementById(@PathVariable("id") Long id) {
         return paiementService.getPaiementById(id);
     }
 
-    @PutMapping
-    public Paiement updatePaiement(@RequestBody Paiement paiement) {
-        return paiementService.updatePaiement(paiement);
+    @PutMapping("/{id}")
+    public PaiementResponseDTO updatePaiement(@PathVariable("id") Long id,
+                                              @Valid @RequestBody PaiementRequestDTO dto) {
+        return paiementService.updatePaiement(id, dto);
     }
 
     @DeleteMapping("/{id}")

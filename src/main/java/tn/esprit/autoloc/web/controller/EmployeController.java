@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.dto.EmployeRequestDTO;
+import tn.esprit.autoloc.dto.EmployeResponseDTO;
 import tn.esprit.autoloc.service.IEmployeService;
 
 import java.util.List;
@@ -17,23 +19,24 @@ public class EmployeController {
     }
 
     @PostMapping
-    public Employe addEmploye(@RequestBody Employe employe) {
-        return employeService.addEmploye(employe);
+    public EmployeResponseDTO addEmploye(@Valid @RequestBody EmployeRequestDTO dto) {
+        return employeService.addEmploye(dto);
     }
 
     @GetMapping
-    public List<Employe> getAllEmployes() {
+    public List<EmployeResponseDTO> getAllEmployes() {
         return employeService.getAllEmployes();
     }
 
     @GetMapping("/{id}")
-    public Employe getEmployeById(@PathVariable("id") Long id) {
+    public EmployeResponseDTO getEmployeById(@PathVariable("id") Long id) {
         return employeService.getEmployeById(id);
     }
 
-    @PutMapping
-    public Employe updateEmploye(@RequestBody Employe employe) {
-        return employeService.updateEmploye(employe);
+    @PutMapping("/{id}")
+    public EmployeResponseDTO updateEmploye(@PathVariable("id") Long id,
+                                            @Valid @RequestBody EmployeRequestDTO dto) {
+        return employeService.updateEmploye(id, dto);
     }
 
     @DeleteMapping("/{id}")

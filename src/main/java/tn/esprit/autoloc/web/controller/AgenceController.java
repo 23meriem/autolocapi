@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.dto.AgenceRequestDTO;
+import tn.esprit.autoloc.dto.AgenceResponseDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -17,27 +19,34 @@ public class AgenceController {
     }
 
     @PostMapping
-    public Agence addAgence(@RequestBody Agence agence) {
-        return agenceService.addAgence(agence);
+    public AgenceResponseDTO addAgence(@Valid @RequestBody AgenceRequestDTO dto) {
+        return agenceService.addAgence(dto);
     }
 
     @GetMapping
-    public List<Agence> getAllAgences() {
+    public List<AgenceResponseDTO> getAllAgences() {
         return agenceService.getAllAgences();
     }
 
     @GetMapping("/{id}")
-    public Agence getAgenceById(@PathVariable("id") Long id) {
+    public AgenceResponseDTO getAgenceById(@PathVariable("id") Long id) {
         return agenceService.getAgenceById(id);
     }
 
-    @PutMapping
-    public Agence updateAgence(@RequestBody Agence agence) {
-        return agenceService.updateAgence(agence);
+    @PutMapping("/{id}")
+    public AgenceResponseDTO updateAgence(@PathVariable("id") Long id,
+                                          @Valid @RequestBody AgenceRequestDTO dto) {
+        return agenceService.updateAgence(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public void deleteAgence(@PathVariable("id") Long id) {
         agenceService.deleteAgence(id);
+    }
+
+    @PutMapping("/affecterVehiculeAAgence/{idAgence}/{idVehicule}")
+    public AgenceResponseDTO affecterVehiculeAAgence(@PathVariable("idAgence") Long idAgence,
+                                                     @PathVariable("idVehicule") Long idVehicule) {
+        return agenceService.affecterVehiculeAAgence(idAgence, idVehicule);
     }
 }

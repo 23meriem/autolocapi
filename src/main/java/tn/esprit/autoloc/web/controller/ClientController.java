@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientRequestDTO;
+import tn.esprit.autoloc.dto.ClientResponseDTO;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -17,23 +19,24 @@ public class ClientController {
     }
 
     @PostMapping
-    public Client addClient(@RequestBody Client client) {
-        return clientService.addClient(client);
+    public ClientResponseDTO addClient(@Valid @RequestBody ClientRequestDTO dto) {
+        return clientService.addClient(dto);
     }
 
     @GetMapping
-    public List<Client> getAllClients() {
+    public List<ClientResponseDTO> getAllClients() {
         return clientService.getAllClients();
     }
 
     @GetMapping("/{id}")
-    public Client getClientById(@PathVariable("id") Long id) {
+    public ClientResponseDTO getClientById(@PathVariable("id") Long id) {
         return clientService.getClientById(id);
     }
 
-    @PutMapping
-    public Client updateClient(@RequestBody Client client) {
-        return clientService.updateClient(client);
+    @PutMapping("/{id}")
+    public ClientResponseDTO updateClient(@PathVariable("id") Long id,
+                                          @Valid @RequestBody ClientRequestDTO dto) {
+        return clientService.updateClient(id, dto);
     }
 
     @DeleteMapping("/{id}")

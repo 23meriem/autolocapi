@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationRequestDTO;
+import tn.esprit.autoloc.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.util.List;
@@ -16,24 +18,25 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
-    @PostMapping
-    public Reservation addReservation(@RequestBody Reservation reservation) {
-        return reservationService.addReservation(reservation);
+    @PostMapping("/post")
+    public ReservationResponseDTO addReservation(@Valid @RequestBody ReservationRequestDTO dto) {
+        return reservationService.addReservation(dto);
     }
 
     @GetMapping
-    public List<Reservation> getAllReservations() {
+    public List<ReservationResponseDTO> getAllReservations() {
         return reservationService.getAllReservations();
     }
 
     @GetMapping("/{id}")
-    public Reservation getReservationById(@PathVariable("id") Long id) {
+    public ReservationResponseDTO getReservationById(@PathVariable("id") Long id) {
         return reservationService.getReservationById(id);
     }
 
-    @PutMapping
-    public Reservation updateReservation(@RequestBody Reservation reservation) {
-        return reservationService.updateReservation(reservation);
+    @PutMapping("/{id}")
+    public ReservationResponseDTO updateReservation(@PathVariable("id") Long id,
+                                                    @Valid @RequestBody ReservationRequestDTO dto) {
+        return reservationService.updateReservation(id, dto);
     }
 
     @DeleteMapping("/{id}")
